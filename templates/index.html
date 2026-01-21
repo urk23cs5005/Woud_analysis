@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wound Healing Time Prediction</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-section {
+            padding: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(76, 201, 240, 0.2) 0%, rgba(76, 201, 240, 0) 70%);
+            z-index: -1;
+        }
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(67, 97, 238, 0.15) 0%, rgba(67, 97, 238, 0) 70%);
+            z-index: -1;
+        }
+        .feature-icon {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            padding: 1rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1) 0%, rgba(76, 201, 240, 0.1) 100%);
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero-section">
+            <div class="row align-items-center">
+                <div class="col-md-12 text-center mb-4">
+                    <h1 class="display-4 fw-bold mb-3">Wound Healing Time Prediction</h1>
+                    <p class="lead fs-5 mb-4">Advanced AI-Powered analysis to predict Wound Healing Time & Medicine Recommendation from images</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-4 mb-2">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <span>Accurate Analysis</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <span>Instant Results</span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <span>Detailed Insights</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-primary">
+                        <h5 class="mb-0"><i class="fas fa-upload me-2"></i> Upload Wound Image</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="upload-form" enctype="multipart/form-data">
+                            <div class="mb-4">
+                                <label for="wound-image" class="form-label fw-bold">Select Wound Image</label>
+                                <input class="form-control form-control-lg" type="file" id="wound-image" name="file" accept="image/png, image/jpeg, image/jpg">
+                                <div class="form-text mt-2"><i class="fas fa-info-circle me-1"></i> Supported formats: JPG, JPEG, PNG</div>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary btn-lg" type="submit"><i class="fas fa-microscope me-2"></i> Analyze Wound</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row justify-content-center mt-4" id="results-container" style="display: none;">
+            <div class="col-md-10">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i> Analysis Results</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="text-center">
+                                    <h6>Uploaded Image</h6>
+                                    <img id="result-image" src="" alt="Wound Image" class="img-fluid rounded mb-3" style="max-height: 300px;">
+                                </div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="prediction-result">
+                                    <h4>Predicted Healing Time</h4>
+                                    <div class="alert alert-success">
+                                        <h2 id="healing-time">-- days</h2>
+                                        <div class="progress mb-2">
+                                            <div id="confidence-bar" class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                        <p>Confidence: <span id="confidence-value">--%</span></p>
+                                    </div>
+                                    
+                                    <h5 class="mt-4">Wound Characteristics</h5>
+                                    <table class="table table-bordered">
+                                        <tbody>
+                                            <tr>
+                                                <th>Size</th>
+                                                <td id="feature-size">--</td>
+                                            </tr>
+                                            <tr>
+                                                <th>Color</th>
+                                                <td id="feature-color">--</td>
+                                            </tr>
+                                            <tr>
+                                                <th>Texture</th>
+                                                <td id="feature-texture">--</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    
+                                    <div class="mt-4">
+                                        <h5><i class="fas fa-pills me-2 text-primary"></i>Recommended Treatments</h5>
+                                        <div class="alert alert-info">
+                                            <div id="medicine-recommendations">
+                                                <div class="d-flex align-items-center mb-2">
+                                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                                    <span id="medicine-1">--</span>
+                                                </div>
+                                                <div class="d-flex align-items-center mb-2">
+                                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                                    <span id="medicine-2">--</span>
+                                                </div>
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                                    <span id="medicine-3">--</span>
+                                                </div>
+                                            </div>
+                                            <div class="mt-2 small text-muted"><i class="fas fa-info-circle me-1"></i> These recommendations are for informational purposes only. Please consult a healthcare professional.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-5 mb-4">
+            <div class="col-md-12 text-center">
+                <h3 class="mb-4">How It Works</h3>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="feature-icon">
+                            <i class="fas fa-upload"></i>
+                        </div>
+                        <h5>1. Upload Image</h5>
+                        <p class="text-muted">Upload a clear image of the wound through our user-friendly interface</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="feature-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h5>2. AI Analysis</h5>
+                        <p class="text-muted">Our advanced algorithms analyze the wound characteristics</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h5>3. Get Results</h5>
+                        <p class="text-muted">Receive detailed healing time prediction and wound analysis</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4 mb-4">
+            <div class="col-md-12 text-center">
+                <a href="/about" class="btn btn-outline-primary rounded-pill px-4 py-2"><i class="fas fa-info-circle me-2"></i> Learn more about this project</a>
+            </div>
+        </div>
+        
+        <div class="row mt-4 mb-5">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body text-center p-4">
+                        <h5 class="mb-3"><i class="fas fa-users me-2"></i> Developed by</h5>
+                        <div class="d-flex justify-content-center flex-wrap">
+                            <span class="badge bg-primary m-1 p-2"><i class="fas fa-code me-1"></i> Gifto Jeeson</span>
+                            <span class="badge bg-primary m-1 p-2"><i class="fas fa-brain me-1"></i> Stibin Steephen</span>
+                            <span class="badge bg-primary m-1 p-2"><i class="fas fa-paint-brush me-1"></i> Akshitha Anurag</span>
+                            <span class="badge bg-primary m-1 p-2"><i class="fas fa-server me-1"></i> Savio Jose</span>
+                        </div>
+                        <p class="text-muted mt-3 mb-0">© 2025 Wound Analysis Project. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" style="display: none;">
+        <div class="spinner-border text-light" role="status" style="width: 3.5rem; height: 3.5rem;">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="text-light mt-3 fs-5">Analyzing wound image...</p>
+        <div class="mt-2 text-light small">Please wait while our AI processes your image</div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

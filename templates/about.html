@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Wound Healing Time Prediction</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .page-header {
+            padding: 3rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(76, 201, 240, 0.2) 0%, rgba(76, 201, 240, 0) 70%);
+            z-index: -1;
+        }
+        .page-header::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(67, 97, 238, 0.15) 0%, rgba(67, 97, 238, 0) 70%);
+            z-index: -1;
+        }
+        .tech-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <div class="row">
+                <div class="col-md-12 text-center mb-4">
+                    <h1 class="display-4 fw-bold">About Wound Healing Time Prediction</h1>
+                    <p class="lead fs-5">Understanding how our advanced system works</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0"><i class="fas fa-cogs me-2"></i> How It Works</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="fs-5 mb-4">Our wound healing prediction system uses advanced image processing and machine learning techniques to analyze wound images and estimate healing time. Here's how the process works:</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-header bg-primary text-white">
+                                        <h5 class="mb-0">1. Image Upload</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <p>Upload a clear image of the wound through our user-friendly interface. The system accepts common image formats like JPEG and PNG.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-header bg-primary text-white">
+                                        <h5 class="mb-0">2. Image Preprocessing</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <p>The system automatically processes the image to enhance quality, normalize lighting, and identify the wound area using advanced computer vision techniques.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-header bg-primary text-white">
+                                        <h5 class="mb-0">3. Feature Extraction</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <p>Key characteristics are extracted from the wound image, including:</p>
+                                        <ul>
+                                            <li>Size and shape</li>
+                                            <li>Color analysis</li>
+                                            <li>Texture patterns</li>
+                                            <li>Edge characteristics</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-header bg-primary text-white">
+                                        <h5 class="mb-0">4. Prediction Model</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <p>Our machine learning model analyzes the extracted features and compares them with patterns from thousands of wound images with known healing times to make an accurate prediction.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0"><i class="fas fa-microchip me-2"></i> Technology Behind the System</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="fs-5 mb-4">Our system leverages several cutting-edge technologies:</p>
+                        
+                        <div class="row mt-3">
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100 text-center">
+                                    <div class="card-body">
+                                        <div class="tech-icon">
+                                            <i class="fas fa-eye"></i>
+                                        </div>
+                                        <h5>Computer Vision</h5>
+                                        <p class="text-muted">Using OpenCV and scikit-image for advanced image processing and feature extraction</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100 text-center">
+                                    <div class="card-body">
+                                        <div class="tech-icon">
+                                            <i class="fas fa-brain"></i>
+                                        </div>
+                                        <h5>Machine Learning</h5>
+                                        <p class="text-muted">TensorFlow-based neural networks trained on wound healing datasets</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100 text-center">
+                                    <div class="card-body">
+                                        <div class="tech-icon">
+                                            <i class="fas fa-code"></i>
+                                        </div>
+                                        <h5>Web Technologies</h5>
+                                        <p class="text-muted">Flask backend with modern responsive frontend for easy access on any device</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0"><i class="fas fa-exclamation-circle me-2"></i> Limitations and Considerations</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="fs-5 mb-3">While our system provides valuable insights, please note:</p>
+                        <ul>
+                            <li>Predictions are estimates and should be used alongside professional medical advice</li>
+                            <li>Image quality significantly affects prediction accuracy</li>
+                            <li>The system works best with clear, well-lit images of the wound</li>
+                            <li>Individual factors like age, health conditions, and wound care can affect actual healing times</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0"><i class="fas fa-users me-2"></i> Credits</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="fs-5 mb-4">This project was developed by our talented team:</p>
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center p-4">
+                                        <img src="https://ui-avatars.com/api/?name=Gifto+Jeeson&background=4361ee&color=fff&size=80" alt="Gifto Jeeson" class="rounded-circle mb-3">
+                                        <h5>Gifto Jeeson</h5>
+                                        <p class="text-muted"></p>
+                                        <div class="text-primary">
+                                            <i class="fab fa-github me-2"></i>
+                                            <i class="fab fa-linkedin"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center p-4">
+                                        <img src="https://ui-avatars.com/api/?name=Stibin+Steephen&background=4361ee&color=fff&size=80" alt="Stibin Steephen" class="rounded-circle mb-3">
+                                        <h5>Stibin Steephen</h5>
+                                        <p class="text-muted"></p>
+                                        <div class="text-primary">
+                                            <i class="fab fa-github me-2"></i>
+                                            <i class="fab fa-linkedin"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center p-4">
+                                        <img src="https://ui-avatars.com/api/?name=Akshitha+Anurag&background=4361ee&color=fff&size=80" alt="Akshitha Anurag" class="rounded-circle mb-3">
+                                        <h5>Akshitha Anurag</h5>
+                                        <p class="text-muted"></p>
+                                        <div class="text-primary">
+                                            <i class="fab fa-github me-2"></i>
+                                            <i class="fab fa-linkedin"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body text-center p-4">
+                                        <img src="https://ui-avatars.com/api/?name=Savio+Jose&background=4361ee&color=fff&size=80" alt="Savio Jose" class="rounded-circle mb-3">
+                                        <h5>Savio Jose</h5>
+                                        <p class="text-muted"></p>
+                                        <div class="text-primary">
+                                            <i class="fab fa-github me-2"></i>
+                                            <i class="fab fa-linkedin"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-5 mb-5">
+            <div class="col-md-12 text-center">
+                <a href="/" class="btn btn-primary"><i class="fas fa-home me-2"></i> Back to Home</a>
+            </div>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-md-12 text-center">
+                <p class="text-muted">&copy; 2025 Wound Analysis Project. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
